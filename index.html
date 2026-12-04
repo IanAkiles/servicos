@@ -9,7 +9,7 @@
 <meta property="og:title" content="Ian Akiles | Web Developer">
 <meta property="og:description" content="Desenvolver ideias em experiências reais.">
 <link rel="preload" as="image" href="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/3ca5d10d-ea2f-4907-876f-33bde169469e.jpg">
-<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
+<script>document.documentElement.classList.add('js');if(typeof Element.prototype.animate==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
 <style>
 
   :root{
@@ -360,14 +360,14 @@
   var video = document.querySelector('.motion');
 
   /* vídeo: só roda sem "reduzir movimento"; aparece quando começa a tocar */
-  if(reduce){ video.remove(); }
-  else{
+  if(reduce){ if(video)video.remove(); }
+  else if(video){
     video.addEventListener('playing', function(){ video.classList.add('on'); }, {once:true});
     var p = video.play(); if(p && p.catch) p.catch(function(){});
   }
 
   /* entrada: uma linha do tempo, roda uma vez */
-  if(reduce) return;
+  if(reduce || typeof Element.prototype.animate!=='function') return;
   var U = innerWidth > 820 ? innerWidth/1440 : 0.4;
   var $ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var ease = 'cubic-bezier(.2,.8,.2,1)', spring = 'cubic-bezier(.34,1.56,.64,1)';
